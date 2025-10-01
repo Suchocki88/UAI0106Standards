@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>State Standards Alignment - Understanding AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+        }
+
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .intro {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+            margin-bottom: 30px;
+        }
+
+        .standards-selector {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .standards-selector label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .standards-selector select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .standards-selector select:hover {
+            border-color: #764ba2;
+        }
+
+        .standards-selector select:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+
+        .standards-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .standards-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .standard-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #667eea;
+        }
+
+        .standard-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .standard-section h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .standard-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #9c27b0;
+        }
+
+        .standard-code {
+            font-weight: 600;
+            color: #764ba2;
+            font-family: 'Courier New', monospace;
+        }
+
+        .standard-description {
+            margin-top: 8px;
+            color: #555;
+        }
+
+        .alignment-note {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        .chapter-mapping {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .chapter-mapping strong {
+            color: #2e7d32;
+        }
+
+        ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .print-button:hover {
+            background: #764ba2;
+        }
+
+        @media print {
+            .print-button, .standards-selector {
+                display: none;
+            }
+            .standards-content {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>State Standards Alignment</h1>
+            <div class="subtitle">Understanding AI: A Conceptual Approach</div>
+        </div>
+
+        <button class="print-button" onclick="window.print()">🖨️ Print Standards</button>
+
+        <div class="content">
+            <div class="intro">
+                <p><strong>Understanding AI</strong> aligns with multiple state and national standards frameworks. Select your standards framework below to view detailed alignments showing how course content addresses specific standards.</p>
+            </div>
+
+            <div class="standards-selector">
+                <label for="standards-select">Select Standards Framework:</label>
+                <select id="standards-select" onchange="showStandards(this.value)">
+                    <option value="">-- Choose Standards Framework --</option>
+                    <option value="ccss">Common Core State Standards (CCSS) - ELA</option>
+                    <option value="ngss">Next Generation Science Standards (NGSS)</option>
+                    <option value="iste">ISTE Standards for Students</option>
+                    <option value="csta">CSTA K-12 Computer Science Standards</option>
+                    <option value="texas">Texas Essential Knowledge and Skills (TEKS)</option>
+                    <option value="california">California Common Core Standards</option>
+                    <option value="c3">C3 Framework for Social Studies</option>
+                </select>
+            </div>
+
+            <!-- Common Core Standards -->
+            <div id="ccss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Common Core State Standards - English Language Arts</h2>
+                    
+                    <div class="alignment-note">
+                        Understanding AI addresses multiple ELA standards through reading, writing, speaking/listening, and research activities embedded throughout the course.
+                    </div>
+
+                    <h3>Reading Standards for Informational Text (Grades 9-10)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RI.9-10.1</div>
+                        <div class="standard-description">Cite strong and thorough textual evidence to support analysis of what the text says explicitly as well as inferences drawn from the text.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> All lesson days require students to analyze lesson content, draw inferences about AI capabilities, and cite evidence from experiments and readings.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RI.9-10.2</div>
+                        <div class="standard-description">Determine a central idea of a text and analyze its development over the course of the text.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Students trace the development of core concepts (pattern recognition, bias, decision-making) across multiple chapters.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RI.9-10.8</div>
+                        <div class="standard-description">Delineate and evaluate the argument and specific claims in a text, assessing whether the reasoning is valid and the evidence is relevant and sufficient.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapters 5-6 require students to evaluate arguments about AI bias, fairness, and decision-making in high-stakes applications.</div>
+                    </div>
+
+                    <h3>Writing Standards (Grades 9-10)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.9-10.1</div>
+                        <div class="standard-description">Write arguments to support claims in an analysis of substantive topics or texts, using valid reasoning and relevant and sufficient evidence.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Mid-semester and final reflections require argumentative analysis of AI's societal impact, supported by evidence from direct experience.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.9-10.2</div>
+                        <div class="standard-description">Write informative/explanatory texts to examine and convey complex ideas, concepts, and information clearly and accurately.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Field journal documentation requires clear explanation of experimental observations and analysis of AI behavior.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.9-10.3</div>
+                        <div class="standard-description">Write narratives to develop real or imagined experiences or events using effective technique, well-chosen details, and well-structured event sequences.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Semester-long creative writing project (Lessons 1.6, 2.9-2.10, 3.9, 4.8, 5.7, 7.7, 8.3, 8.7).</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.9-10.7</div>
+                        <div class="standard-description">Conduct short as well as more sustained research projects to answer a question or solve a problem.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Lab days throughout all chapters constitute sustained research projects investigating AI capabilities, limitations, and behavior patterns.</div>
+                    </div>
+
+                    <h3>Speaking and Listening Standards (Grades 9-10)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Discussion days throughout all chapters (19 total) plus team-based learning on lab and project days.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly, concisely, and logically such that listeners can follow the line of reasoning.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Optional final presentations (Lesson 8.8) where students synthesize semester learning.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NGSS Standards -->
+            <div id="ngss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Next Generation Science Standards (NGSS)</h2>
+                    
+                    <div class="alignment-note">
+                        While Understanding AI is not a traditional science course, it strongly aligns with NGSS practices and crosscutting concepts, particularly those related to computational thinking and systems analysis.
+                    </div>
+
+                    <h3>Science and Engineering Practices</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">Practice 1: Asking Questions and Defining Problems</div>
+                        <div class="standard-description">Students formulate questions about AI capabilities and limitations based on observations.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> All lab days (25 total) begin with questions students investigate through structured experiments with Alia.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">Practice 3: Planning and Carrying Out Investigations</div>
+                        <div class="standard-description">Students plan and conduct investigations to test hypotheses about AI behavior.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Field journal protocol requires hypothesis formation, systematic testing, and documentation (all lab days).</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">Practice 4: Analyzing and Interpreting Data</div>
+                        <div class="standard-description">Students analyze patterns in AI responses and interpret what these reveal about underlying processes.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapters 2 (pattern learning), 4 (probability), and 5 (bias detection) explicitly focus on data analysis.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">Practice 6: Constructing Explanations</div>
+                        <div class="standard-description">Students construct explanations for AI behavior based on evidence from experiments.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Field journal reflections and discussion days require evidence-based explanations.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">Practice 7: Engaging in Argument from Evidence</div>
+                        <div class="standard-description">Students construct and critique arguments about AI's societal role using evidence.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapters 5-7 discussion days focus on ethical debates about AI applications.</div>
+                    </div>
+
+                    <h3>Crosscutting Concepts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">Patterns</div>
+                        <div class="standard-description">Observed patterns guide understanding of AI learning and behavior.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 2 focuses explicitly on pattern recognition as AI's fundamental capability.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">Cause and Effect</div>
+                        <div class="standard-description">Understanding cause-effect relationships in AI training and output.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 2 (training data causes specific patterns) and Chapter 5 (biased data causes biased outputs).</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">Systems and System Models</div>
+                        <div class="standard-description">Defining AI systems and developing models to understand their behavior.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> All chapters build mental models of how AI systems function.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ISTE Standards -->
+            <div id="iste" class="standards-content">
+                <div class="standard-section">
+                    <h2>ISTE Standards for Students</h2>
+                    
+                    <div class="alignment-note">
+                        Understanding AI comprehensively addresses ISTE's vision of students as empowered learners, digital citizens, and innovative designers in an AI-enabled world.
+                    </div>
+
+                    <h3>1. Empowered Learner</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1b. Build networks and customize learning environments</div>
+                        <div class="standard-description">Students build networks and customize their learning environments in ways that support the learning process.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 3 (prompt engineering) teaches students to customize AI interactions for personalized learning support.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">1c. Use technology to seek feedback</div>
+                        <div class="standard-description">Students use technology to seek feedback that informs and improves their practice.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Creative writing project uses AI feedback iteratively to improve creative work.</div>
+                    </div>
+
+                    <h3>2. Digital Citizen</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">2a. Cultivate and manage digital identity</div>
+                        <div class="standard-description">Students cultivate and manage their digital identity and reputation.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 7 addresses AI-generated content and authenticity in digital identity.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">2b. Engage in positive, safe, legal and ethical behavior</div>
+                        <div class="standard-description">Students engage in positive, safe, legal and ethical behavior when using technology.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapters 5-6 focus on ethics of AI systems in decision-making contexts.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">2c. Demonstrate understanding of rights and obligations</div>
+                        <div class="standard-description">Students demonstrate an understanding of and respect for the rights and obligations of using and sharing intellectual property.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 7 addresses AI-generated content ownership and attribution.</div>
+                    </div>
+
+                    <h3>3. Knowledge Constructor</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3a. Plan and employ effective research strategies</div>
+                        <div class="standard-description">Students plan and employ effective research strategies to locate information.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Lab days teach systematic investigation methods for understanding AI capabilities.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3b. Evaluate accuracy and credibility</div>
+                        <div class="standard-description">Students evaluate the accuracy, perspective, credibility and relevance of information.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 4 (probability/uncertainty) and Chapter 7 (deepfakes/misinformation) explicitly address credibility evaluation.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3d. Build knowledge by exploring real-world issues</div>
+                        <div class="standard-description">Students build knowledge by actively exploring real-world issues and problems.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 6 explores real-world applications of AI in hiring, lending, criminal justice, and healthcare.</div>
+                    </div>
+
+                    <h3>4. Innovative Designer</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">4a. Know and use a deliberate design process</div>
+                        <div class="standard-description">Students know and use a deliberate design process for generating ideas, testing theories, creating innovative artifacts or solving authentic problems.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Semester-long creative project employs iterative design process with AI collaboration.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">4c. Develop, test and refine prototypes</div>
+                        <div class="standard-description">Students develop, test and refine prototypes as part of a cyclical design process.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 3 (prompt engineering) teaches iterative refinement of AI interactions.</div>
+                    </div>
+
+                    <h3>5. Computational Thinker</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">5b. Collect data and identify solutions</div>
+                        <div class="standard-description">Students collect data or identify relevant data sets, use digital tools to analyze them, and represent data in various ways to facilitate problem-solving.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Field journal documentation systematically collects data about AI behavior; Chapter 2 analyzes patterns in AI learning.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">5c. Break problems into component parts</div>
+                        <div class="standard-description">Students break problems into component parts, extract key information, and develop models to facilitate problem-solving.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 3 teaches decomposing complex prompts; Chapter 4 explores how AI breaks down predictions.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">5d. Understand how automation works</div>
+                        <div class="standard-description">Students understand how automation works and use algorithmic thinking to develop a sequence of steps.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 2 explicitly compares rule-based automation with AI learning; entire course develops understanding of AI automation.</div>
+                    </div>
+
+                    <h3>7. Global Collaborator</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">7b. Use collaborative technologies</div>
+                        <div class="standard-description">Students use collaborative technologies to work with others to examine issues and problems from multiple viewpoints.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Team-based learning throughout; Chapter 6 examines AI impact from multiple stakeholder perspectives.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">7c. Contribute constructively to project teams</div>
+                        <div class="standard-description">Students contribute constructively to project teams, assuming various roles to work toward a common goal.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Team rotation system ensures students experience multiple collaborative roles across semester.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSTA Standards -->
+            <div id="csta" class="standards-content">
+                <div class="standard-section">
+                    <h2>CSTA K-12 Computer Science Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Understanding AI addresses computer science concepts without requiring programming, focusing on conceptual understanding and societal impact.
+                    </div>
+
+                    <h3>Computing Systems</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-CS-02</div>
+                        <div class="standard-description">Compare levels of abstraction and interactions between application software, system software, and hardware layers.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 1 distinguishes AI systems from traditional software; Chapter 2 explores how AI processes inputs to produce outputs.</div>
+                    </div>
+
+                    <h3>Data and Analysis</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-DA-11</div>
+                        <div class="standard-description">Explain how data can be represented using bits and can be compressed.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 1.2 introduces how AI processes visual, auditory, and textual data as patterns.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3A-DA-12</div>
+                        <div class="standard-description">Create computational models that represent relationships among different elements of data.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 2 develops mental models of how training data shapes AI behavior patterns.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3B-DA-06</div>
+                        <div class="standard-description">Select data collection tools and techniques to generate data sets that support a claim.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Field journal methodology teaches systematic data collection about AI behavior to support analytical claims.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3B-DA-07</div>
+                        <div class="standard-description">Evaluate the ability of models and simulations to test and support the refinement of hypotheses.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Lab experiments test hypotheses about AI capabilities; reflections evaluate what experiments reveal.</div>
+                    </div>
+
+                    <h3>Algorithms and Programming</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-AP-13</div>
+                        <div class="standard-description">Create prototypes that use algorithms to solve computational problems.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 3 teaches prompt engineering as algorithmic problem-solving; creative project applies these algorithms.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3B-AP-08</div>
+                        <div class="standard-description">Describe how artificial intelligence drives many software and physical systems.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Entire course; specifically Chapters 1 (AI types), 6 (AI in decision systems), and 8 (AI in society).</div>
+                    </div>
+
+                    <h3>Impacts of Computing</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-24</div>
+                        <div class="standard-description">Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapters 5-8 focus explicitly on AI's societal impacts across multiple dimensions.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-27</div>
+                        <div class="standard-description">Use tools and methods for collaboration on a project to increase connectivity of people in different cultures and career fields.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Human-AI collaboration throughout; Chapter 8 explores global perspectives on AI development.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-29</div>
+                        <div class="standard-description">Explain the privacy concerns related to the collection and generation of data through automated processes.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 2 (training data sources), Chapter 5 (bias from data), Chapter 6 (data in decision-making).</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-30</div>
+                        <div class="standard-description">Evaluate the social and economic implications of privacy in the context of safety, law, or ethics.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 6 examines ethical implications of AI in high-stakes decisions affecting individuals and communities.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3B-IC-25</div>
+                        <div class="standard-description">Evaluate computational artifacts to maximize their beneficial effects and minimize harmful effects on society.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapters 5-6 develop frameworks for evaluating AI systems' beneficial vs. harmful effects.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3B-IC-26</div>
+                        <div class="standard-description">Evaluate the impact of equity, access, and influence on the distribution of computing resources in a global society.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Final reflection explicitly addresses "supercharged" access and implications of unequal AI access.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Texas TEKS -->
+            <div id="texas" class="standards-content">
+                <div class="standard-section">
+                    <h2>Texas Essential Knowledge and Skills (TEKS)</h2>
+                    
+                    <div class="alignment-note">
+                        Understanding AI aligns with multiple TEKS standards across Social Studies, Technology Applications, and English Language Arts.
+                    </div>
+
+                    <h3>Social Studies - High School</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">113.41(c)(1)</div>
+                        <div class="standard-description">Critical thinking: Analyze information by sequencing, categorizing, identifying cause-and-effect relationships, comparing, contrasting, finding the main idea, summarizing, making generalizations and predictions, and drawing inferences and conclusions.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Discussion days across all chapters develop these analytical skills applied to AI systems and impacts.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">113.41(c)(2)</div>
+                        <div class="standard-description">Communication: Create written materials to inform audiences about specific topics.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Field journal documentation, mid-semester reflection, and final reflection papers.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">113.41(c)(3)</div>
+                        <div class="standard-description">Problem solving: Use problem-solving and decision-making processes to identify a problem, gather information, list and consider options, and implement solutions.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Lab experiments require identifying problems in AI interactions and developing solutions through prompt engineering (Chapter 3).</div>
+                    </div>
+
+                    <h3>Technology Applications</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">126.32(c)(1)(A)</div>
+                        <div class="standard-description">Identify, create, and use files in various formats.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Students create and manage digital field journal entries and creative writing documents.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">126.32(c)(2)(B)</div>
+                        <div class="standard-description">Demonstrate the ability to evaluate how technology affects ethics, social interactions, and the economy.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapters 5-6 explicitly evaluate ethical and social implications of AI systems.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">126.32(c)(5)(A)</div>
+                        <div class="standard-description">Use appropriate tool use to store, access, and retrieve information.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Students use Alia (AI system) to access information and learn effective retrieval strategies through prompt engineering.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">126.32(c)(7)(A)</div>
+                        <div class="standard-description">Use digital tools to research and evaluate information for accuracy and validity.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 4 (uncertainty/probability) and Chapter 7 (media literacy) teach evaluation of AI-generated information.</div>
+                    </div>
+
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">110.38(b)(1)</div>
+                        <div class="standard-description">Developing and sustaining foundational language skills: listening, speaking, discussion, and thinking orally.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Team-based learning and 19 discussion days throughout course.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">110.38(b)(5)(C)</div>
+                        <div class="standard-description">Make and correct or confirm predictions using text features, characteristics of genre, and structures.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 4 explores how AI makes predictions; students develop skills in evaluating AI prediction confidence.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">110.38(b)(10)(C)</div>
+                        <div class="standard-description">Write personal narratives that convey thoughts and feelings about real or imagined ideas, events, or experiences.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Semester-long creative writing project with field journal documentation of creative process.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- California Standards -->
+            <div id="california" class="standards-content">
+                <div class="standard-section">
+                    <h2>California Common Core Standards</h2>
+                    
+                    <div class="alignment-note">
+                        California's Common Core Standards align closely with national CCSS. Understanding AI addresses California's additional emphases on technology integration and 21st century skills.
+                    </div>
+
+                    <h3>Reading Standards for Literacy in Science and Technical Subjects</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CA CCSS RST.9-10.1</div>
+                        <div class="standard-description">Cite specific textual evidence to support analysis of science and technical texts.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Students cite evidence from AI experiments to support claims about AI capabilities and limitations.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CA CCSS RST.9-10.3</div>
+                        <div class="standard-description">Follow precisely a complex multistep procedure when carrying out experiments or technical tasks.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Lab day protocols provide multistep experimental procedures students follow to investigate AI.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CA CCSS RST.9-10.7</div>
+                        <div class="standard-description">Translate quantitative or technical information expressed in words in a text into visual form.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 4 interprets AI probability/confidence as quantitative information; students document findings visually in field journals.</div>
+                    </div>
+
+                    <h3>Writing Standards for Literacy in History/Social Studies, Science, and Technical Subjects</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CA CCSS WHST.9-10.1</div>
+                        <div class="standard-description">Write arguments focused on discipline-specific content.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Reflections require arguments about AI's societal impact grounded in course concepts and experimental evidence.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CA CCSS WHST.9-10.2</div>
+                        <div class="standard-description">Write informative/explanatory texts to examine and convey complex ideas and information clearly and accurately.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Field journal entries explain complex AI behaviors based on systematic observation.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">CA CCSS WHST.9-10.7</div>
+                        <div class="standard-description">Conduct short as well as more sustained research projects to answer a question or solve a problem.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Semester-long investigation of AI through 25 lab experiments constitutes sustained research.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C3 Framework -->
+            <div id="c3" class="standards-content">
+                <div class="standard-section">
+                    <h2>C3 Framework for Social Studies State Standards</h2>
+                    
+                    <div class="alignment-note">
+                        The C3 Framework emphasizes inquiry-based learning and civic engagement—both central to Understanding AI's approach to technology literacy.
+                    </div>
+
+                    <h3>Dimension 1: Developing Questions and Planning Inquiries</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D1.1.9-12</div>
+                        <div class="standard-description">Explain how a question represents key ideas in the field.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Each chapter organized around compelling questions: "What is intelligence?" "How does AI learn?" "Who should AI make decisions about?"</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D1.5.9-12</div>
+                        <div class="standard-description">Determine the kinds of sources that will be helpful in answering compelling and supporting questions.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Students learn to use direct experimentation, documentation, and reflection as primary sources for understanding AI.</div>
+                    </div>
+
+                    <h3>Dimension 2: Applying Disciplinary Tools and Concepts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Civ.10.9-12</div>
+                        <div class="standard-description">Analyze the impact of constitutions, laws, treaties, and international agreements on the maintenance of national and international order.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 6 examines policy and regulation frameworks for AI systems; Chapter 8 explores democratic participation in AI governance.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Civ.14.9-12</div>
+                        <div class="standard-description">Analyze historical, contemporary, and emerging means of changing societies, promoting the common good, and protecting rights.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Students explore AI as emerging force for social change, examining both beneficial and harmful applications.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Eco.1.9-12</div>
+                        <div class="standard-description">Analyze how incentives influence choices that may result in policies with a range of costs and benefits for different groups.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Final reflection addresses economic implications of AI access: "What happens when some have AI advantages and others don't?"</div>
+                    </div>
+
+                    <h3>Dimension 3: Evaluating Sources and Using Evidence</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.1.9-12</div>
+                        <div class="standard-description">Gather relevant information from multiple sources representing a wide range of views while using the origin, authority, structure, context, and corroborative value of the sources to guide the selection.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 7 focuses on evaluating AI-generated content; students learn to assess credibility of information in AI-saturated media environment.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D3.2.9-12</div>
+                        <div class="standard-description">Evaluate the credibility of a source by examining how experts value the source.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 4 teaches evaluation of AI confidence levels and prediction reliability.</div>
+                    </div>
+
+                    <h3>Dimension 4: Communicating Conclusions and Taking Informed Action</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.1.9-12</div>
+                        <div class="standard-description">Construct arguments using precise and knowledgeable claims, with evidence from multiple sources.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Final reflection requires argumentative analysis drawing on semester-long experimentation, readings, and discussions.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D4.7.9-12</div>
+                        <div class="standard-description">Assess options for individual and collective action to address local, regional, and global problems.</div>
+                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 6 includes policy proposal discussions; Chapter 8 explores civic participation in AI governance decisions.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- End content -->
+    </div><!-- End container -->
+
+    <script>
+        function showStandards(value) {
+            // Hide all standards content
+            const allContent = document.querySelectorAll('.standards-content');
+            allContent.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Show selected standards
+            if (value) {
+                const selectedContent = document.getElementById(value);
+                if (selectedContent) {
+                    selectedContent.classList.add('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
