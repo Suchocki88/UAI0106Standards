@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>State Standards Alignment - Understanding AI</title>
+    <title>Lesson 1.6: Creative Writing Project Launch - Standards Alignment</title>
     <style>
         * {
             margin: 0;
@@ -14,192 +14,164 @@
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
-            background-color: #f5f5f5;
-            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
         }
 
         .container {
             max-width: 1000px;
             margin: 0 auto;
             background: white;
-            min-height: 100vh;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
         }
 
         .header {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 40px 30px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 30px;
+            text-align: center;
         }
 
         .header h1 {
-            margin: 0 0 10px 0;
-            font-size: 2.2em;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
         }
 
-        .header .subtitle {
-            font-size: 1.1em;
-            opacity: 0.95;
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
         }
 
         .content {
             padding: 30px;
         }
 
-        .intro {
+        .selector-section {
             background: #e8f4f8;
-            padding: 20px;
-            border-radius: 8px;
-            border-left: 4px solid #2196F3;
+            padding: 25px;
+            border-radius: 10px;
             margin-bottom: 30px;
-        }
-
-        .standards-selector {
-            margin-bottom: 30px;
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-
-        .standards-selector label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 10px;
-            color: #667eea;
-            font-size: 1.1em;
-        }
-
-        .standards-selector select {
-            width: 100%;
-            padding: 12px;
-            font-size: 1em;
             border: 2px solid #667eea;
-            border-radius: 5px;
+        }
+
+        .selector-label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .state-selector {
+            width: 100%;
+            padding: 15px;
+            font-size: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
             background: white;
             cursor: pointer;
-            transition: border-color 0.3s;
+            transition: all 0.3s ease;
         }
 
-        .standards-selector select:hover {
-            border-color: #764ba2;
-        }
-
-        .standards-selector select:focus {
+        .state-selector:focus {
             outline: none;
-            border-color: #764ba2;
-            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
         }
 
-        .standards-content {
+        .standards-display {
             display: none;
-            animation: fadeIn 0.3s;
-        }
-
-        .standards-content.active {
-            display: block;
+            animation: fadeIn 0.5s ease-in;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
+            from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .standard-section {
-            background: white;
-            padding: 25px;
+        .standards-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
             margin-bottom: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            border-left: 4px solid #667eea;
         }
 
-        .standard-section h2 {
+        .standards-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .standards-section {
+            margin-bottom: 25px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .standards-section h3 {
             color: #667eea;
+            font-size: 1.3rem;
             margin-bottom: 15px;
-            font-size: 1.5em;
-        }
-
-        .standard-section h3 {
-            color: #764ba2;
-            margin-top: 20px;
-            margin-bottom: 10px;
-            font-size: 1.2em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 5px;
         }
 
         .standard-item {
-            background: #f9f9f9;
-            padding: 15px;
+            background: white;
             margin: 10px 0;
-            border-radius: 5px;
-            border-left: 3px solid #9c27b0;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
         }
 
         .standard-code {
-            font-weight: 600;
-            color: #764ba2;
-            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: #667eea;
+            font-size: 0.9rem;
         }
 
-        .standard-description {
-            margin-top: 8px;
+        .standard-text {
+            margin-top: 5px;
             color: #555;
         }
 
-        .alignment-note {
-            background: #fff3e0;
-            padding: 15px;
-            border-radius: 5px;
-            border-left: 4px solid #ff9800;
-            margin-top: 15px;
-            font-style: italic;
+        .lesson-info {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #667eea;
         }
 
-        .chapter-mapping {
-            background: #e8f5e9;
-            padding: 15px;
-            border-radius: 5px;
-            margin-top: 10px;
+        .lesson-info h3 {
+            color: #667eea;
+            margin-bottom: 10px;
         }
 
-        .chapter-mapping strong {
-            color: #2e7d32;
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            background: #f8f9fa;
         }
 
-        ul {
-            margin: 10px 0;
-            padding-left: 25px;
-        }
-
-        li {
-            margin: 8px 0;
-        }
-
-        .print-button {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: #667eea;
-            color: white;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 1em;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-            z-index: 1000;
-        }
-
-        .print-button:hover {
-            background: #764ba2;
-        }
-
-        @media print {
-            .print-button, .standards-selector {
-                display: none;
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
             }
-            .standards-content {
-                display: block !important;
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .selector-section {
+                padding: 20px;
             }
         }
     </style>
@@ -207,22 +179,35 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>State Standards Alignment</h1>
-            <div class="subtitle">Understanding AI: A Conceptual Approach</div>
+            <h1>Lesson 1.6: Creative Writing Project Launch</h1>
+            <p>Standards Alignment Tool for Teachers</p>
         </div>
 
-        <button class="print-button" onclick="window.print()">🖨️ Print Standards</button>
-
         <div class="content">
-            <div class="intro">
-                <p><strong>Understanding AI</strong> aligns with multiple state and national standards frameworks. Select your standards framework below to view detailed alignments showing how course content addresses specific standards.</p>
+            <div class="lesson-info">
+                <h3>Project Overview</h3>
+                <p><strong>Lesson 1.6</strong> launches the semester-long creative writing project where students create original work (fiction, drama, poetry, or hybrid formats) in collaboration with AI. Students learn to use AI as a brainstorming partner while maintaining creative control, and document their human-AI collaboration process in field journals. This project emphasizes reflection on creative agency, the role of AI in artistic work, and implications of widespread AI access ("being supercharged"). The project continues across 8 lessons throughout the semester with mid-semester and final reflections.</p>
             </div>
 
-            <div class="standards-selector">
-                <label for="standards-select">Select Standards Framework:</label>
-                <select id="standards-select" onchange="showStandards(this.value)">
-                    <option value="">-- Choose Standards Framework --</option>
-                    <option value="ccss">Common Core State Standards (CCSS) - ELA</option>
+            <div class="selector-section">
+                <div class="selector-label">Select your state or standards framework:</div>
+                <select id="stateSelector" class="state-selector">
+                    <option value="">-- Choose State Standards --</option>
+                    <option value="texas">Texas (TEKS)</option>
+                    <option value="california">California</option>
+                    <option value="florida">Florida</option>
+                    <option value="new_york">New York</option>
+                    <option value="pennsylvania">Pennsylvania</option>
+                    <option value="illinois">Illinois</option>
+                    <option value="ohio">Ohio</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="north_carolina">North Carolina</option>
+                    <option value="michigan">Michigan</option>
+                    <option value="virginia">Virginia</option>
+                    <option value="washington">Washington</option>
+                    <option value="mississippi">Mississippi</option>
+                    <option value="colorado">Colorado</option>
+                    <option value="ccss_ela">Common Core State Standards (CCSS) - ELA</option>
                     <option value="ngss">Next Generation Science Standards (NGSS)</option>
                     <option value="iste">ISTE Standards for Students</option>
                     <option value="csta">CSTA K-12 Computer Science Standards</option>
@@ -230,441 +215,785 @@
                 </select>
             </div>
 
-            <!-- Common Core Standards -->
-            <div id="ccss" class="standards-content">
-                <div class="standard-section">
-                    <h2>Common Core State Standards - English Language Arts</h2>
-                    
-                    <div class="alignment-note">
-                        Understanding AI addresses multiple ELA standards through reading, writing, speaking/listening, and research activities embedded throughout the course.
-                    </div>
-
-                    <h3>Reading Standards for Informational Text (Grades 9-10)</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">CCSS.ELA-LITERACY.RI.9-10.1</div>
-                        <div class="standard-description">Cite strong and thorough textual evidence to support analysis of what the text says explicitly as well as inferences drawn from the text.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> All lesson days require students to analyze lesson content, draw inferences about AI capabilities, and cite evidence from experiments and readings.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">CCSS.ELA-LITERACY.RI.9-10.2</div>
-                        <div class="standard-description">Determine a central idea of a text and analyze its development over the course of the text.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Students trace the development of core concepts (pattern recognition, bias, decision-making) across multiple chapters.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">CCSS.ELA-LITERACY.RI.9-10.8</div>
-                        <div class="standard-description">Delineate and evaluate the argument and specific claims in a text, assessing whether the reasoning is valid and the evidence is relevant and sufficient.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapters 5-6 require students to evaluate arguments about AI bias, fairness, and decision-making in high-stakes applications.</div>
-                    </div>
-
-                    <h3>Writing Standards (Grades 9-10)</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">CCSS.ELA-LITERACY.W.9-10.1</div>
-                        <div class="standard-description">Write arguments to support claims in an analysis of substantive topics or texts, using valid reasoning and relevant and sufficient evidence.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Mid-semester and final reflections require argumentative analysis of AI's societal impact, supported by evidence from direct experience.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">CCSS.ELA-LITERACY.W.9-10.2</div>
-                        <div class="standard-description">Write informative/explanatory texts to examine and convey complex ideas, concepts, and information clearly and accurately.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Field journal documentation requires clear explanation of experimental observations and analysis of AI behavior.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">CCSS.ELA-LITERACY.W.9-10.3</div>
-                        <div class="standard-description">Write narratives to develop real or imagined experiences or events using effective technique, well-chosen details, and well-structured event sequences.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Semester-long creative writing project (Lessons 1.6, 2.9-2.10, 3.9, 4.8, 5.7, 7.7, 8.3, 8.7).</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">CCSS.ELA-LITERACY.W.9-10.7</div>
-                        <div class="standard-description">Conduct short as well as more sustained research projects to answer a question or solve a problem.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Lab days throughout all chapters constitute sustained research projects investigating AI capabilities, limitations, and behavior patterns.</div>
-                    </div>
-
-                    <h3>Speaking and Listening Standards (Grades 9-10)</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.1</div>
-                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Discussion days throughout all chapters (19 total) plus team-based learning on lab and project days.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.4</div>
-                        <div class="standard-description">Present information, findings, and supporting evidence clearly, concisely, and logically such that listeners can follow the line of reasoning.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Optional final presentations (Lesson 8.8) where students synthesize semester learning.</div>
-                    </div>
-                </div>
+            <div id="standardsDisplay" class="standards-display">
+                <!-- Standards content will be populated here -->
             </div>
+        </div>
 
-            <!-- NGSS Standards -->
-            <div id="ngss" class="standards-content">
-                <div class="standard-section">
-                    <h2>Next Generation Science Standards (NGSS)</h2>
-                    
-                    <div class="alignment-note">
-                        While Understanding AI is not a traditional science course, it strongly aligns with NGSS practices and crosscutting concepts, particularly those related to computational thinking and systems analysis.
-                    </div>
-
-                    <h3>Science and Engineering Practices</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">Practice 1: Asking Questions and Defining Problems</div>
-                        <div class="standard-description">Students formulate questions about AI capabilities and limitations based on observations.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> All lab days (25 total) begin with questions students investigate through structured experiments with Alia.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">Practice 3: Planning and Carrying Out Investigations</div>
-                        <div class="standard-description">Students plan and conduct investigations to test hypotheses about AI behavior.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Field journal protocol requires hypothesis formation, systematic testing, and documentation (all lab days).</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">Practice 4: Analyzing and Interpreting Data</div>
-                        <div class="standard-description">Students analyze patterns in AI responses and interpret what these reveal about underlying processes.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapters 2 (pattern learning), 4 (probability), and 5 (bias detection) explicitly focus on data analysis.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">Practice 6: Constructing Explanations</div>
-                        <div class="standard-description">Students construct explanations for AI behavior based on evidence from experiments.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Field journal reflections and discussion days require evidence-based explanations.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">Practice 7: Engaging in Argument from Evidence</div>
-                        <div class="standard-description">Students construct and critique arguments about AI's societal role using evidence.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapters 5-7 discussion days focus on ethical debates about AI applications.</div>
-                    </div>
-
-                    <h3>Crosscutting Concepts</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">Patterns</div>
-                        <div class="standard-description">Observed patterns guide understanding of AI learning and behavior.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 2 focuses explicitly on pattern recognition as AI's fundamental capability.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">Cause and Effect</div>
-                        <div class="standard-description">Understanding cause-effect relationships in AI training and output.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 2 (training data causes specific patterns) and Chapter 5 (biased data causes biased outputs).</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">Systems and System Models</div>
-                        <div class="standard-description">Defining AI systems and developing models to understand their behavior.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> All chapters build mental models of how AI systems function.</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ISTE Standards -->
-            <div id="iste" class="standards-content">
-                <div class="standard-section">
-                    <h2>ISTE Standards for Students</h2>
-                    
-                    <div class="alignment-note">
-                        Understanding AI comprehensively addresses ISTE's vision of students as empowered learners, digital citizens, and innovative designers in an AI-enabled world.
-                    </div>
-
-                    <h3>1. Empowered Learner</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">1b. Build networks and customize learning environments</div>
-                        <div class="standard-description">Students build networks and customize their learning environments in ways that support the learning process.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 3 (prompt engineering) teaches students to customize AI interactions for personalized learning support.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">1c. Use technology to seek feedback</div>
-                        <div class="standard-description">Students use technology to seek feedback that informs and improves their practice.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Creative writing project uses AI feedback iteratively to improve creative work.</div>
-                    </div>
-
-                    <h3>2. Digital Citizen</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">2a. Cultivate and manage digital identity</div>
-                        <div class="standard-description">Students cultivate and manage their digital identity and reputation.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 7 addresses AI-generated content and authenticity in digital identity.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">2b. Engage in positive, safe, legal and ethical behavior</div>
-                        <div class="standard-description">Students engage in positive, safe, legal and ethical behavior when using technology.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapters 5-6 focus on ethics of AI systems in decision-making contexts.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">2c. Demonstrate understanding of rights and obligations</div>
-                        <div class="standard-description">Students demonstrate an understanding of and respect for the rights and obligations of using and sharing intellectual property.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 7 addresses AI-generated content ownership and attribution.</div>
-                    </div>
-
-                    <h3>3. Knowledge Constructor</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">3a. Plan and employ effective research strategies</div>
-                        <div class="standard-description">Students plan and employ effective research strategies to locate information.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Lab days teach systematic investigation methods for understanding AI capabilities.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">3b. Evaluate accuracy and credibility</div>
-                        <div class="standard-description">Students evaluate the accuracy, perspective, credibility and relevance of information.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 4 (probability/uncertainty) and Chapter 7 (deepfakes/misinformation) explicitly address credibility evaluation.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">3d. Build knowledge by exploring real-world issues</div>
-                        <div class="standard-description">Students build knowledge by actively exploring real-world issues and problems.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 6 explores real-world applications of AI in hiring, lending, criminal justice, and healthcare.</div>
-                    </div>
-
-                    <h3>4. Innovative Designer</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">4a. Know and use a deliberate design process</div>
-                        <div class="standard-description">Students know and use a deliberate design process for generating ideas, testing theories, creating innovative artifacts or solving authentic problems.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Semester-long creative project employs iterative design process with AI collaboration.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">4c. Develop, test and refine prototypes</div>
-                        <div class="standard-description">Students develop, test and refine prototypes as part of a cyclical design process.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 3 (prompt engineering) teaches iterative refinement of AI interactions.</div>
-                    </div>
-
-                    <h3>5. Computational Thinker</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">5b. Collect data and identify solutions</div>
-                        <div class="standard-description">Students collect data or identify relevant data sets, use digital tools to analyze them, and represent data in various ways to facilitate problem-solving.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Field journal documentation systematically collects data about AI behavior; Chapter 2 analyzes patterns in AI learning.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">5c. Break problems into component parts</div>
-                        <div class="standard-description">Students break problems into component parts, extract key information, and develop models to facilitate problem-solving.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 3 teaches decomposing complex prompts; Chapter 4 explores how AI breaks down predictions.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">5d. Understand how automation works</div>
-                        <div class="standard-description">Students understand how automation works and use algorithmic thinking to develop a sequence of steps.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 2 explicitly compares rule-based automation with AI learning; entire course develops understanding of AI automation.</div>
-                    </div>
-
-                    <h3>7. Global Collaborator</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">7b. Use collaborative technologies</div>
-                        <div class="standard-description">Students use collaborative technologies to work with others to examine issues and problems from multiple viewpoints.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Team-based learning throughout; Chapter 6 examines AI impact from multiple stakeholder perspectives.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">7c. Contribute constructively to project teams</div>
-                        <div class="standard-description">Students contribute constructively to project teams, assuming various roles to work toward a common goal.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Team rotation system ensures students experience multiple collaborative roles across semester.</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CSTA Standards -->
-            <div id="csta" class="standards-content">
-                <div class="standard-section">
-                    <h2>CSTA K-12 Computer Science Standards</h2>
-                    
-                    <div class="alignment-note">
-                        Understanding AI addresses computer science concepts without requiring programming, focusing on conceptual understanding and societal impact.
-                    </div>
-
-                    <h3>Computing Systems</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">3A-CS-02</div>
-                        <div class="standard-description">Compare levels of abstraction and interactions between application software, system software, and hardware layers.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 1 distinguishes AI systems from traditional software; Chapter 2 explores how AI processes inputs to produce outputs.</div>
-                    </div>
-
-                    <h3>Data and Analysis</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">3A-DA-11</div>
-                        <div class="standard-description">Explain how data can be represented using bits and can be compressed.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 1.2 introduces how AI processes visual, auditory, and textual data as patterns.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">3A-DA-12</div>
-                        <div class="standard-description">Create computational models that represent relationships among different elements of data.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 2 develops mental models of how training data shapes AI behavior patterns.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">3B-DA-06</div>
-                        <div class="standard-description">Select data collection tools and techniques to generate data sets that support a claim.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Field journal methodology teaches systematic data collection about AI behavior to support analytical claims.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">3B-DA-07</div>
-                        <div class="standard-description">Evaluate the ability of models and simulations to test and support the refinement of hypotheses.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Lab experiments test hypotheses about AI capabilities; reflections evaluate what experiments reveal.</div>
-                    </div>
-
-                    <h3>Algorithms and Programming</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">3A-AP-13</div>
-                        <div class="standard-description">Create prototypes that use algorithms to solve computational problems.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 3 teaches prompt engineering as algorithmic problem-solving; creative project applies these algorithms.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">3B-AP-08</div>
-                        <div class="standard-description">Describe how artificial intelligence drives many software and physical systems.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Entire course; specifically Chapters 1 (AI types), 6 (AI in decision systems), and 8 (AI in society).</div>
-                    </div>
-
-                    <h3>Impacts of Computing</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">3A-IC-24</div>
-                        <div class="standard-description">Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapters 5-8 focus explicitly on AI's societal impacts across multiple dimensions.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">3A-IC-27</div>
-                        <div class="standard-description">Use tools and methods for collaboration on a project to increase connectivity of people in different cultures and career fields.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Human-AI collaboration throughout; Chapter 8 explores global perspectives on AI development.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">3A-IC-29</div>
-                        <div class="standard-description">Explain the privacy concerns related to the collection and generation of data through automated processes.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 2 (training data sources), Chapter 5 (bias from data), Chapter 6 (data in decision-making).</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">3A-IC-30</div>
-                        <div class="standard-description">Evaluate the social and economic implications of privacy in the context of safety, law, or ethics.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 6 examines ethical implications of AI in high-stakes decisions affecting individuals and communities.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">3B-IC-25</div>
-                        <div class="standard-description">Evaluate computational artifacts to maximize their beneficial effects and minimize harmful effects on society.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapters 5-6 develop frameworks for evaluating AI systems' beneficial vs. harmful effects.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">3B-IC-26</div>
-                        <div class="standard-description">Evaluate the impact of equity, access, and influence on the distribution of computing resources in a global society.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Final reflection explicitly addresses "supercharged" access and implications of unequal AI access.</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- C3 Framework -->
-            <div id="c3" class="standards-content">
-                <div class="standard-section">
-                    <h2>C3 Framework for Social Studies State Standards</h2>
-                    
-                    <div class="alignment-note">
-                        The C3 Framework emphasizes inquiry-based learning and civic engagement—both central to Understanding AI's approach to technology literacy.
-                    </div>
-
-                    <h3>Dimension 1: Developing Questions and Planning Inquiries</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">D1.1.9-12</div>
-                        <div class="standard-description">Explain how a question represents key ideas in the field.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Each chapter organized around compelling questions: "What is intelligence?" "How does AI learn?" "Who should AI make decisions about?"</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">D1.5.9-12</div>
-                        <div class="standard-description">Determine the kinds of sources that will be helpful in answering compelling and supporting questions.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Students learn to use direct experimentation, documentation, and reflection as primary sources for understanding AI.</div>
-                    </div>
-
-                    <h3>Dimension 2: Applying Disciplinary Tools and Concepts</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">D2.Civ.10.9-12</div>
-                        <div class="standard-description">Analyze the impact of constitutions, laws, treaties, and international agreements on the maintenance of national and international order.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 6 examines policy and regulation frameworks for AI systems; Chapter 8 explores democratic participation in AI governance.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">D2.Civ.14.9-12</div>
-                        <div class="standard-description">Analyze historical, contemporary, and emerging means of changing societies, promoting the common good, and protecting rights.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Students explore AI as emerging force for social change, examining both beneficial and harmful applications.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">D2.Eco.1.9-12</div>
-                        <div class="standard-description">Analyze how incentives influence choices that may result in policies with a range of costs and benefits for different groups.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Final reflection addresses economic implications of AI access: "What happens when some have AI advantages and others don't?"</div>
-                    </div>
-
-                    <h3>Dimension 3: Evaluating Sources and Using Evidence</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">D3.1.9-12</div>
-                        <div class="standard-description">Gather relevant information from multiple sources representing a wide range of views while using the origin, authority, structure, context, and corroborative value of the sources to guide the selection.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 7 focuses on evaluating AI-generated content; students learn to assess credibility of information in AI-saturated media environment.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">D3.2.9-12</div>
-                        <div class="standard-description">Evaluate the credibility of a source by examining how experts value the source.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 4 teaches evaluation of AI confidence levels and prediction reliability.</div>
-                    </div>
-
-                    <h3>Dimension 4: Communicating Conclusions and Taking Informed Action</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">D4.1.9-12</div>
-                        <div class="standard-description">Construct arguments using precise and knowledgeable claims, with evidence from multiple sources.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Final reflection requires argumentative analysis drawing on semester-long experimentation, readings, and discussions.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">D4.7.9-12</div>
-                        <div class="standard-description">Assess options for individual and collective action to address local, regional, and global problems.</div>
-                        <div class="chapter-mapping"><strong>Course Alignment:</strong> Chapter 6 includes policy proposal discussions; Chapter 8 explores civic participation in AI governance decisions.</div>
-                    </div>
-                </div>
-            </div>
-
-        </div><!-- End content -->
-    </div><!-- End container -->
+        <div class="footer">
+            <p>Understanding AI: A Conceptual and Experiential Approach - Lesson 1.6</p>
+        </div>
+    </div>
 
     <script>
-        function showStandards(value) {
-            // Hide all standards content
-            const allContent = document.querySelectorAll('.standards-content');
-            allContent.forEach(content => {
-                content.classList.remove('active');
-            });
-
-            // Show selected standards
-            if (value) {
-                const selectedContent = document.getElementById(value);
-                if (selectedContent) {
-                    selectedContent.classList.add('active');
+        const standardsData = {
+            texas: {
+                title: "Texas Essential Knowledge and Skills (TEKS)",
+                sections: {
+                    "ELA - Creative Writing": [
+                        {
+                            code: "E1.11(A)",
+                            text: "Students compose literary texts such as fiction and literary nonfiction using genre characteristics and craft."
+                        },
+                        {
+                            code: "E1.11(B)",
+                            text: "Compose informational texts, including multi-paragraph essays that convey information about a topic, using a clear controlling idea or thesis statement and genre characteristics and craft."
+                        },
+                        {
+                            code: "E1.13(A)",
+                            text: "Plan a first draft by selecting a genre appropriate for a particular topic, purpose, and audience using a range of strategies such as discussion, background reading, and personal interests."
+                        },
+                        {
+                            code: "E1.13(B)",
+                            text: "Develop drafts into a focused, structured, and coherent piece of writing by organizing with purposeful structure and developing an engaging idea reflecting depth of thought."
+                        },
+                        {
+                            code: "E1.13(C)",
+                            text: "Revise drafts to improve clarity, development, organization, style, diction, and sentence fluency."
+                        }
+                    ],
+                    "CTE - Information Technology": [
+                        {
+                            code: "IT §130.277(c)(6)(A)",
+                            text: "The student analyzes the impact of emerging technologies. The student is expected to evaluate the impact of artificial intelligence on society."
+                        }
+                    ],
+                    "ELA - Speaking and Listening": [
+                        {
+                            code: "E1.1(A-D)",
+                            text: "Engage in meaningful discourse and provide and accept constructive feedback from others."
+                        }
+                    ]
+                }
+            },
+            california: {
+                title: "California Education Standards",
+                sections: {
+                    "CTE - Arts, Media, and Entertainment": [
+                        {
+                            code: "AME 2.1",
+                            text: "Understand the aims, responsibilities, and entertainment and commercial applications in the Arts, Media, and Entertainment sector."
+                        },
+                        {
+                            code: "AME 5.1",
+                            text: "Demonstrate creative and innovative skills including brainstorming, ideation, and prototyping in artistic contexts."
+                        }
+                    ],
+                    "CTE - Information and Communication Technologies": [
+                        {
+                            code: "ICT 4.1",
+                            text: "Understand artificial intelligence concepts and identify real-world applications of AI systems."
+                        },
+                        {
+                            code: "ICT 4.2",
+                            text: "Analyze ethical implications of artificial intelligence in society."
+                        }
+                    ],
+                    "ELA - Writing": [
+                        {
+                            code: "W.9-10.3",
+                            text: "Write narratives to develop real or imagined experiences or events using effective technique, well-chosen details, and well-structured event sequences."
+                        },
+                        {
+                            code: "W.9-10.4",
+                            text: "Produce clear and coherent writing in which the development, organization, and style are appropriate to task, purpose, and audience."
+                        },
+                        {
+                            code: "W.9-10.5",
+                            text: "Develop and strengthen writing as needed by planning, revising, editing, rewriting, or trying a new approach, focusing on addressing what is most significant for a specific purpose and audience."
+                        },
+                        {
+                            code: "W.9-10.10",
+                            text: "Write routinely over extended time frames (time for research, reflection, and revision) and shorter time frames for a range of tasks, purposes, and audiences."
+                        }
+                    ],
+                    "ELA - Speaking and Listening": [
+                        {
+                            code: "SL.9-10.1",
+                            text: "Initiate and participate effectively in a range of collaborative discussions, building on others' ideas and expressing their own clearly and persuasively."
+                        }
+                    ]
+                }
+            },
+            florida: {
+                title: "Florida Standards",
+                sections: {
+                    "Digital Literacy & Computer Science": [
+                        {
+                            code: "CS.912.CS-CS.1.3",
+                            text: "Describe how artificial intelligence drives many software and physical systems."
+                        },
+                        {
+                            code: "CS.912.IC-SI.1.1",
+                            text: "Explain the impacts of computing on societal issues."
+                        }
+                    ],
+                    "ELA - Writing": [
+                        {
+                            code: "LAFS.910.W.2.3",
+                            text: "Write narratives to develop real or imagined experiences or events using effective technique, well-chosen details, and well-structured event sequences."
+                        },
+                        {
+                            code: "LAFS.910.W.2.4",
+                            text: "Produce clear and coherent writing in which the development, organization, and style are appropriate to task, purpose, and audience."
+                        },
+                        {
+                            code: "LAFS.910.W.2.5",
+                            text: "Develop and strengthen writing as needed by planning, revising, editing, rewriting, or trying a new approach, focusing on addressing what is most significant for a specific purpose and audience."
+                        },
+                        {
+                            code: "LAFS.910.W.3.10",
+                            text: "Write routinely over extended time frames and shorter time frames for a range of tasks, purposes, and audiences."
+                        }
+                    ],
+                    "ELA - Speaking and Listening": [
+                        {
+                            code: "LAFS.910.SL.1.1",
+                            text: "Initiate and participate effectively in a range of collaborative discussions with diverse partners."
+                        }
+                    ]
+                }
+            },
+            new_york: {
+                title: "New York State Standards",
+                sections: {
+                    "Computer Science & Digital Fluency": [
+                        {
+                            code: "9-12.IC.7",
+                            text: "Investigate the use of computer science in multiple fields."
+                        },
+                        {
+                            code: "9-12.CT.10",
+                            text: "Collaboratively design and develop a program or computational artifact for a specific audience and create documentation outlining implementation features."
+                        }
+                    ],
+                    "ELA - Writing": [
+                        {
+                            code: "W.9-10.3",
+                            text: "Write narratives to develop real or imagined experiences or events using effective technique, well-chosen details, and well-structured event sequences."
+                        },
+                        {
+                            code: "W.9-10.4",
+                            text: "Produce clear and coherent writing in which the development, organization, and style are appropriate to task, purpose, and audience."
+                        },
+                        {
+                            code: "W.9-10.5",
+                            text: "Develop and strengthen writing as needed by planning, revising, editing, rewriting, or trying a new approach."
+                        },
+                        {
+                            code: "W.9-10.10",
+                            text: "Write routinely over extended time frames and shorter time frames for a range of tasks, purposes, and audiences."
+                        }
+                    ],
+                    "ELA - Speaking and Listening": [
+                        {
+                            code: "SL.9-10.1",
+                            text: "Initiate and participate effectively in a range of collaborative discussions on topics, texts, and issues."
+                        }
+                    ]
+                }
+            },
+            pennsylvania: {
+                title: "Pennsylvania Academic Standards",
+                sections: {
+                    "Career Education and Work": [
+                        {
+                            code: "13.3.11.C",
+                            text: "Identify and demonstrate literacy and computational skills necessary to process employment, business, and technology information."
+                        }
+                    ],
+                    "Writing": [
+                        {
+                            code: "CC.1.4.9-10.M",
+                            text: "Write narratives to develop real or imagined experiences or events."
+                        },
+                        {
+                            code: "CC.1.4.9-10.N",
+                            text: "Engage and orient the reader by setting out a problem, situation, or observation and its significance, establishing one or multiple point(s) of view."
+                        },
+                        {
+                            code: "CC.1.4.9-10.S",
+                            text: "Draw evidence from literary or informational texts to support analysis, reflection, and research."
+                        },
+                        {
+                            code: "CC.1.4.9-10.X",
+                            text: "Write routinely over extended time frames and shorter time frames for a range of discipline-specific tasks, purposes, and audiences."
+                        }
+                    ],
+                    "Speaking and Listening": [
+                        {
+                            code: "CC.1.5.9-10.A",
+                            text: "Initiate and participate effectively in a range of collaborative discussions on grade level topics, texts, and issues."
+                        }
+                    ]
+                }
+            },
+            illinois: {
+                title: "Illinois Learning Standards",
+                sections: {
+                    "Computer Science": [
+                        {
+                            code: "9-12.IC.SI.1",
+                            text: "Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices."
+                        }
+                    ],
+                    "ELA - Writing": [
+                        {
+                            code: "W.9-10.3",
+                            text: "Write narratives to develop real or imagined experiences or events using effective technique, well-chosen details, and well-structured event sequences."
+                        },
+                        {
+                            code: "W.9-10.4",
+                            text: "Produce clear and coherent writing in which the development, organization, and style are appropriate to task, purpose, and audience."
+                        },
+                        {
+                            code: "W.9-10.5",
+                            text: "Develop and strengthen writing as needed by planning, revising, editing, rewriting, or trying a new approach."
+                        },
+                        {
+                            code: "W.9-10.10",
+                            text: "Write routinely over extended time frames and shorter time frames for a range of tasks, purposes, and audiences."
+                        }
+                    ],
+                    "ELA - Speaking and Listening": [
+                        {
+                            code: "SL.9-10.1",
+                            text: "Initiate and participate effectively in a range of collaborative discussions on topics, texts, and issues."
+                        }
+                    ]
+                }
+            },
+            ohio: {
+                title: "Ohio Learning Standards",
+                sections: {
+                    "Computer Science": [
+                        {
+                            code: "CS.HS.IC.1",
+                            text: "Evaluate the beneficial and harmful effects computing has had on society."
+                        }
+                    ],
+                    "ELA - Writing": [
+                        {
+                            code: "W.9-10.3",
+                            text: "Write narratives to develop real or imagined experiences or events using effective technique, well-chosen details, and well-structured event sequences."
+                        },
+                        {
+                            code: "W.9-10.4",
+                            text: "Produce clear and coherent writing in which the development, organization, and style are appropriate to task, purpose, and audience."
+                        },
+                        {
+                            code: "W.9-10.5",
+                            text: "Develop and strengthen writing as needed by planning, revising, editing, rewriting, or trying a new approach."
+                        },
+                        {
+                            code: "W.9-10.10",
+                            text: "Write routinely over extended time frames and shorter time frames for a range of tasks, purposes, and audiences."
+                        }
+                    ],
+                    "ELA - Speaking and Listening": [
+                        {
+                            code: "SL.9-10.1",
+                            text: "Initiate and participate effectively in a range of collaborative discussions."
+                        }
+                    ]
+                }
+            },
+            georgia: {
+                title: "Georgia Standards of Excellence",
+                sections: {
+                    "Information Technology": [
+                        {
+                            code: "IT-ITS-1",
+                            text: "Students will explore information technology careers, emerging technologies, and pathways."
+                        }
+                    ],
+                    "ELA - Writing": [
+                        {
+                            code: "ELAGSE9-10W3",
+                            text: "Write narratives to develop real or imagined experiences or events using effective technique, well-chosen details, and well-structured event sequences."
+                        },
+                        {
+                            code: "ELAGSE9-10W4",
+                            text: "Produce clear and coherent writing in which the development, organization, and style are appropriate to task, purpose, and audience."
+                        },
+                        {
+                            code: "ELAGSE9-10W5",
+                            text: "Develop and strengthen writing as needed by planning, revising, editing, rewriting, or trying a new approach."
+                        },
+                        {
+                            code: "ELAGSE9-10W10",
+                            text: "Write routinely over extended time frames and shorter time frames for a range of tasks, purposes, and audiences."
+                        }
+                    ],
+                    "ELA - Speaking and Listening": [
+                        {
+                            code: "ELAGSE9-10SL1",
+                            text: "Initiate and participate effectively in a range of collaborative discussions with diverse partners."
+                        }
+                    ]
+                }
+            },
+            north_carolina: {
+                title: "North Carolina Standard Course of Study",
+                sections: {
+                    "Computer Science": [
+                        {
+                            code: "CS.IC.9-12.1",
+                            text: "Evaluate the beneficial and harmful effects that computational artifacts and innovations have on society, economy, and culture."
+                        }
+                    ],
+                    "ELA - Writing": [
+                        {
+                            code: "W.9-10.3",
+                            text: "Write narratives to develop real or imagined experiences or events using effective technique, well-chosen details, and well-structured event sequences."
+                        },
+                        {
+                            code: "W.9-10.4",
+                            text: "Produce clear and coherent writing in which the development, organization, and style are appropriate to task, purpose, and audience."
+                        },
+                        {
+                            code: "W.9-10.5",
+                            text: "Develop and strengthen writing as needed by planning, revising, editing, rewriting, or trying a new approach."
+                        },
+                        {
+                            code: "W.9-10.10",
+                            text: "Write routinely over extended time frames and shorter time frames for a range of tasks, purposes, and audiences."
+                        }
+                    ],
+                    "ELA - Speaking and Listening": [
+                        {
+                            code: "SL.9-10.1",
+                            text: "Initiate and participate effectively in a range of collaborative discussions."
+                        }
+                    ]
+                }
+            },
+            michigan: {
+                title: "Michigan Academic Standards",
+                sections: {
+                    "Computer Science": [
+                        {
+                            code: "HS.IC.SI.1",
+                            text: "Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices."
+                        }
+                    ],
+                    "ELA - Writing": [
+                        {
+                            code: "W.9-10.3",
+                            text: "Write narratives to develop real or imagined experiences or events using effective technique, well-chosen details, and well-structured event sequences."
+                        },
+                        {
+                            code: "W.9-10.4",
+                            text: "Produce clear and coherent writing in which the development, organization, and style are appropriate to task, purpose, and audience."
+                        },
+                        {
+                            code: "W.9-10.5",
+                            text: "Develop and strengthen writing as needed by planning, revising, editing, rewriting, or trying a new approach."
+                        },
+                        {
+                            code: "W.9-10.10",
+                            text: "Write routinely over extended time frames and shorter time frames for a range of tasks, purposes, and audiences."
+                        }
+                    ],
+                    "ELA - Speaking and Listening": [
+                        {
+                            code: "SL.9-10.1",
+                            text: "Initiate and participate effectively in a range of collaborative discussions."
+                        }
+                    ]
+                }
+            },
+            virginia: {
+                title: "Virginia Standards of Learning",
+                sections: {
+                    "Computer Science": [
+                        {
+                            code: "CS.9-12.IC.1",
+                            text: "Analyze the beneficial and harmful effects of computing innovations on society, economy, and culture."
+                        }
+                    ],
+                    "ELA - Writing": [
+                        {
+                            code: "9.6",
+                            text: "The student will write in a variety of forms to include expository, persuasive, reflective, and informational texts."
+                        },
+                        {
+                            code: "9.7",
+                            text: "The student will apply knowledge of word origins, derivations, and figurative language to extend vocabulary development."
+                        }
+                    ],
+                    "ELA - Communication": [
+                        {
+                            code: "9.1",
+                            text: "The student will participate in, collaborate in, and report on small-group learning activities."
+                        }
+                    ]
+                }
+            },
+            washington: {
+                title: "Washington State Learning Standards",
+                sections: {
+                    "Computer Science": [
+                        {
+                            code: "9-12.IC.C.01",
+                            text: "Evaluate the ways computing innovations impact culture, society, and individuals."
+                        }
+                    ],
+                    "ELA - Writing": [
+                        {
+                            code: "W.9-10.3",
+                            text: "Write narratives to develop real or imagined experiences or events using effective technique, well-chosen details, and well-structured event sequences."
+                        },
+                        {
+                            code: "W.9-10.4",
+                            text: "Produce clear and coherent writing in which the development, organization, and style are appropriate to task, purpose, and audience."
+                        },
+                        {
+                            code: "W.9-10.5",
+                            text: "Develop and strengthen writing as needed by planning, revising, editing, rewriting, or trying a new approach."
+                        },
+                        {
+                            code: "W.9-10.10",
+                            text: "Write routinely over extended time frames and shorter time frames for a range of tasks, purposes, and audiences."
+                        }
+                    ],
+                    "ELA - Speaking and Listening": [
+                        {
+                            code: "SL.9-10.1",
+                            text: "Initiate and participate effectively in a range of collaborative discussions."
+                        }
+                    ]
+                }
+            },
+            mississippi: {
+                title: "Mississippi College and Career Readiness Standards",
+                sections: {
+                    "Career and Technical Education - IT": [
+                        {
+                            code: "IT.1.1",
+                            text: "Demonstrate knowledge of information technology industry, emerging technologies, and career pathways."
+                        }
+                    ],
+                    "ELA - Writing": [
+                        {
+                            code: "CCR.Writing.9-12.3",
+                            text: "Write narratives to develop real or imagined experiences or events using effective technique, well-chosen details, and well-structured event sequences."
+                        },
+                        {
+                            code: "CCR.Writing.9-12.4",
+                            text: "Produce clear and coherent writing in which the development, organization, and style are appropriate to task, purpose, and audience."
+                        },
+                        {
+                            code: "CCR.Writing.9-12.5",
+                            text: "Develop and strengthen writing as needed by planning, revising, editing, rewriting, or trying a new approach."
+                        },
+                        {
+                            code: "CCR.Writing.9-12.10",
+                            text: "Write routinely over extended time frames and shorter time frames for a range of tasks, purposes, and audiences."
+                        }
+                    ],
+                    "ELA - Speaking and Listening": [
+                        {
+                            code: "CCR.SL.9-12.1",
+                            text: "Prepare for and participate effectively in a range of conversations and collaborations with diverse partners."
+                        }
+                    ]
+                }
+            },
+            colorado: {
+                title: "Colorado Academic Standards",
+                sections: {
+                    "Computer Science": [
+                        {
+                            code: "HS.CS.IC.1",
+                            text: "Evaluate the beneficial and harmful effects of computing innovations on society, economy, and culture."
+                        }
+                    ],
+                    "Reading, Writing, and Communicating": [
+                        {
+                            code: "RWC.09-10.3.1",
+                            text: "Write arguments to support claims in an analysis of substantive topics or texts, using valid reasoning and relevant and sufficient evidence."
+                        },
+                        {
+                            code: "RWC.09-10.3.3",
+                            text: "Write narratives to develop real or imagined experiences or events using effective technique, well-chosen details, and well-structured event sequences."
+                        }
+                    ],
+                    "Arts - Drama and Theatre Arts": [
+                        {
+                            code: "DRAM.HS.1.1",
+                            text: "Create and develop scripted or improvised characters using voice, gestures, movement, and spatial relationships to support dramatic structure."
+                        }
+                    ]
+                }
+            },
+            ccss_ela: {
+                title: "Common Core State Standards - English Language Arts",
+                sections: {
+                    "Writing Standards": [
+                        {
+                            code: "W.9-10.3",
+                            text: "Write narratives to develop real or imagined experiences or events using effective technique, well-chosen details, and well-structured event sequences."
+                        },
+                        {
+                            code: "W.9-10.3.a",
+                            text: "Engage and orient the reader by setting out a problem, situation, or observation, establishing one or multiple point(s) of view, and introducing a narrator and/or characters."
+                        },
+                        {
+                            code: "W.9-10.3.b",
+                            text: "Use narrative techniques, such as dialogue, pacing, description, reflection, and multiple plot lines, to develop experiences, events, and/or characters."
+                        },
+                        {
+                            code: "W.9-10.3.c",
+                            text: "Use a variety of techniques to sequence events so that they build on one another to create a coherent whole."
+                        },
+                        {
+                            code: "W.9-10.4",
+                            text: "Produce clear and coherent writing in which the development, organization, and style are appropriate to task, purpose, and audience."
+                        },
+                        {
+                            code: "W.9-10.5",
+                            text: "Develop and strengthen writing as needed by planning, revising, editing, rewriting, or trying a new approach, focusing on addressing what is most significant for a specific purpose and audience."
+                        },
+                        {
+                            code: "W.9-10.10",
+                            text: "Write routinely over extended time frames (time for research, reflection, and revision) and shorter time frames (a single sitting or a day or two) for a range of tasks, purposes, and audiences."
+                        }
+                    ],
+                    "Speaking and Listening Standards": [
+                        {
+                            code: "SL.9-10.1",
+                            text: "Initiate and participate effectively in a range of collaborative discussions (one-on-one, in groups, and teacher-led) with diverse partners on grades 9-10 topics, texts, and issues, building on others' ideas and expressing their own clearly and persuasively."
+                        },
+                        {
+                            code: "SL.9-10.1.c",
+                            text: "Propel conversations by posing and responding to questions that relate the current discussion to broader themes or larger ideas; actively incorporate others into the discussion; and clarify, verify, or challenge ideas and conclusions."
+                        }
+                    ]
+                }
+            },
+            ngss: {
+                title: "Next Generation Science Standards (NGSS)",
+                sections: {
+                    "Science and Engineering Practices": [
+                        {
+                            code: "SEP-1",
+                            text: "Asking Questions and Defining Problems: Ask questions that arise from careful observation of phenomena or examination of models or unexpected results to clarify and seek additional information."
+                        },
+                        {
+                            code: "SEP-6",
+                            text: "Constructing Explanations and Designing Solutions: Apply scientific ideas to design, construct, and test a design of an object, tool, process or system."
+                        }
+                    ],
+                    "Crosscutting Concepts": [
+                        {
+                            code: "CCC-4",
+                            text: "Systems and System Models: Models can be used to predict the behavior of a system, but these predictions have limited precision and reliability due to the assumptions and approximations inherent in models. (Relates to understanding AI as creative partner with limitations)"
+                        }
+                    ],
+                    "Engineering Design": [
+                        {
+                            code: "HS-ETS1-2",
+                            text: "Design a solution to a complex real-world problem by breaking it down into smaller, more manageable problems that can be solved through engineering. (Relates to iterative creative process with AI)"
+                        }
+                    ]
+                }
+            },
+            iste: {
+                title: "ISTE Standards for Students",
+                sections: {
+                    "Empowered Learner": [
+                        {
+                            code: "1.a",
+                            text: "Students articulate and set personal learning goals, develop strategies leveraging technology to achieve them, and reflect on the learning process itself to improve learning outcomes."
+                        },
+                        {
+                            code: "1.b",
+                            text: "Students build networks and customize their learning environments in ways that support the learning process."
+                        },
+                        {
+                            code: "1.c",
+                            text: "Students use technology to seek feedback that informs and improves their practice and to demonstrate their learning in a variety of ways."
+                        }
+                    ],
+                    "Digital Citizen": [
+                        {
+                            code: "2.b",
+                            text: "Students engage in positive, safe, legal and ethical behavior when using technology, including social interactions online or when using networked devices."
+                        }
+                    ],
+                    "Knowledge Constructor": [
+                        {
+                            code: "3.d",
+                            text: "Students build knowledge by actively exploring real-world issues and problems, developing ideas and theories and pursuing answers and solutions."
+                        }
+                    ],
+                    "Innovative Designer": [
+                        {
+                            code: "4.a",
+                            text: "Students know and use a deliberate design process for generating ideas, testing theories, creating innovative artifacts or solving authentic problems."
+                        },
+                        {
+                            code: "4.b",
+                            text: "Students select and use digital tools to plan and manage a design process that considers design constraints and calculated risks."
+                        },
+                        {
+                            code: "4.c",
+                            text: "Students develop, test and refine prototypes as part of a cyclical design process."
+                        },
+                        {
+                            code: "4.d",
+                            text: "Students exhibit a tolerance for ambiguity, perseverance and the capacity to work with open-ended problems."
+                        }
+                    ],
+                    "Creative Communicator": [
+                        {
+                            code: "6.a",
+                            text: "Students choose the appropriate platforms and tools for meeting the desired objectives of their creation or communication."
+                        },
+                        {
+                            code: "6.b",
+                            text: "Students create original works or responsibly repurpose or remix digital resources into new creations."
+                        },
+                        {
+                            code: "6.c",
+                            text: "Students communicate complex ideas clearly and effectively by creating or using a variety of digital objects such as visualizations, models or simulations."
+                        },
+                        {
+                            code: "6.d",
+                            text: "Students publish or present content that customizes the message and medium for their intended audiences."
+                        }
+                    ],
+                    "Global Collaborator": [
+                        {
+                            code: "7.c",
+                            text: "Students contribute constructively to project teams, assuming various roles and responsibilities to work effectively toward a common goal."
+                        }
+                    ]
+                }
+            },
+            csta: {
+                title: "CSTA K-12 Computer Science Standards",
+                sections: {
+                    "Algorithms & Programming": [
+                        {
+                            code: "3A-AP-13",
+                            text: "Create prototypes that use algorithms to solve computational problems by leveraging prior student knowledge and personal interests."
+                        },
+                        {
+                            code: "3B-AP-08",
+                            text: "Describe how artificial intelligence drives many software and physical systems."
+                        },
+                        {
+                            code: "3B-AP-16",
+                            text: "Demonstrate code reuse by creating programming solutions using libraries and APIs."
+                        }
+                    ],
+                    "Impacts of Computing": [
+                        {
+                            code: "3A-IC-24",
+                            text: "Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices."
+                        },
+                        {
+                            code: "3A-IC-27",
+                            text: "Use tools and methods for collaboration on a project to increase connectivity of people in different cultures and career fields."
+                        },
+                        {
+                            code: "3B-IC-25",
+                            text: "Evaluate computational artifacts to maximize their beneficial effects and minimize harmful effects on society."
+                        },
+                        {
+                            code: "3B-IC-27",
+                            text: "Predict how computational innovations that have revolutionized aspects of our culture might evolve."
+                        }
+                    ]
+                }
+            },
+            c3: {
+                title: "C3 Framework - College, Career, and Civic Life (National)",
+                sections: {
+                    "Dimension 1 - Developing Questions": [
+                        {
+                            code: "D1.1.9-12",
+                            text: "Explain how a question represents key ideas in the field."
+                        },
+                        {
+                            code: "D1.5.9-12",
+                            text: "Determine the kinds of sources that will be helpful in answering compelling and supporting questions."
+                        }
+                    ],
+                    "Dimension 2 - Economics": [
+                        {
+                            code: "D2.Eco.14.9-12",
+                            text: "Analyze how technological innovations have affected economic decision-making and behaviors. (Relates to AI's impact on creative industries)"
+                        }
+                    ],
+                    "Dimension 3 - Evaluating Sources": [
+                        {
+                            code: "D3.1.9-12",
+                            text: "Gather relevant information from multiple sources representing a wide range of views while using the origin, authority, structure, context, and corroborative value of the sources to guide the selection."
+                        }
+                    ],
+                    "Dimension 4 - Communicating Conclusions": [
+                        {
+                            code: "D4.1.9-12",
+                            text: "Construct arguments using precise and knowledgeable claims, with evidence from multiple sources, while acknowledging counterclaims and evidentiary weaknesses."
+                        },
+                        {
+                            code: "D4.2.9-12",
+                            text: "Construct explanations using sound reasoning, correct sequence, examples, and details with significant and pertinent information and data."
+                        },
+                        {
+                            code: "D4.3.9-12",
+                            text: "Present adaptations of arguments and explanations that feature evocative ideas and perspectives on issues and topics to reach a range of audiences and venues outside the classroom."
+                        }
+                    ]
                 }
             }
+        };
+
+        document.getElementById('stateSelector').addEventListener('change', function() {
+            const selectedState = this.value;
+            const displayDiv = document.getElementById('standardsDisplay');
+            
+            if (selectedState && standardsData[selectedState]) {
+                displayStandards(selectedState);
+                displayDiv.style.display = 'block';
+            } else {
+                displayDiv.style.display = 'none';
+            }
+        });
+
+        function displayStandards(state) {
+            const data = standardsData[state];
+            const displayDiv = document.getElementById('standardsDisplay');
+            
+            let html = `
+                <div class="standards-header">
+                    <h2>${data.title}</h2>
+                    <p>Standards addressed by Lesson 1.6: Creative Writing Project Launch</p>
+                </div>
+            `;
+            
+            for (const [sectionName, standards] of Object.entries(data.sections)) {
+                html += `
+                    <div class="standards-section">
+                        <h3>${sectionName}</h3>
+                `;
+                
+                standards.forEach(standard => {
+                    html += `
+                        <div class="standard-item">
+                            <div class="standard-code">${standard.code}</div>
+                            <div class="standard-text">${standard.text}</div>
+                        </div>
+                    `;
+                });
+                
+                html += `</div>`;
+            }
+            
+            displayDiv.innerHTML = html;
         }
     </script>
 </body>
